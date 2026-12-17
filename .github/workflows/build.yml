@@ -1,0 +1,19 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build and audit axioms
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Installs the toolchain of lean-toolchain, fetches Mathlib's compiled files and runs
+      # `lake build`; the library treats every warning as an error.
+      - uses: leanprover/lean-action@v1
+      - name: Audit axioms
+        run: lake env lean scripts/AxiomAudit.lean

@@ -1,0 +1,13 @@
+name = "CohenExamples"
+defaultTargets = ["CohenExamples"]
+
+# The examples use TauCeti's coefficient fields and its evaluation of power series. TauCeti
+# pins Mathlib in its own manifest; lake-manifest.json here records the same commits.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "37f5e9dce5ac83d2825198ac72d7f5d64eb26c85"
+
+[[lean_lib]]
+name = "CohenExamples"
+leanOptions = { weak.linter.mathlibStandardSet = true, warningAsError = true }

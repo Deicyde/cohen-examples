@@ -1,0 +1,18 @@
+module
+
+public import CohenExamples.Basic
+public import CohenExamples.PolynomialLifts
+public import CohenExamples.NotFormallySmooth
+public import CohenExamples.DualNumbers
+public import CohenExamples.TwoCoefficientFields
+public import CohenExamples.NoCoefficientField
+public import CohenExamples.CompletionCoefficientField
+public import CohenExamples.ImperfectSubfield
+public import CohenExamples.SuccessiveApproximation
+public import CohenExamples.Cusp
+public import CohenExamples.ComplexPowerSeries
+public import CohenExamples.TeichmullerFive
+public import CohenExamples.PadicWitt
+public import CohenExamples.RamifiedExtension
+public import CohenExamples.CompletedLocalization
+public import CohenExamples.TwoCoefficientRings
