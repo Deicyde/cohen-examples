@@ -5,14 +5,16 @@ Authors: Jack McCarthy
 -/
 module
 
+public import CohenExamples.PolynomialLifts
 public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.RingTheory.Smooth.Basic
 
 /-!
-# Example 1.3: an algebra that is not formally smooth
+# Example 1.3: an algebra that is neither formally smooth nor formally unramified
 
-Example 1.3 of *The Cohen Structure Theorem*: the algebra `A = R[X]/(X^2)` is not formally smooth
-over a nonzero ring `R`. The declarations follow the sentences of the example.
+Example 1.3 of *The Cohen Structure Theorem*: the algebra `A = R[X]/(X^2)` is neither formally
+smooth nor formally unramified over a nonzero ring `R`. The declarations follow the sentences of
+the example.
 
 * `B`, `I`, `sq_I` and `quotientEquiv`: "let `B = R[X]/(X^3)` and `I = (X^2)/(X^3)`, so that
   `I^2 = 0` and `B/I = A`".
@@ -20,8 +22,11 @@ over a nonzero ring `R`. The declarations follow the sentences of the example.
   some `c ∈ R`".
 * `mk_X_add_sq` and `mk_X_sq_ne_zero`: "`b^2` is the class of `X^2 + 2cX^3 + c^2X^4`, that is, of
   `X^2`, and it is not zero in `B`".
-* `not_formallySmooth`: the statement, whose proof follows the text: a lift `g` of the identity of
-  `A` would send `x` to such a `b`, with `b ^ 2 = g (x ^ 2) = 0`.
+* `not_formallySmooth`: the algebra is not formally smooth. The proof follows the text: a lift `g`
+  of the identity of `A` would send `x` to such a `b`, with `b ^ 2 = g (x ^ 2) = 0`.
+* `liftEps` and `mkₐ_comp_liftEps`: "the map `A → R` with `x ↦ 0` lifts along
+  `R[ε] → R[ε]/(ε) = R` as `x ↦ aε` for every `a ∈ R`, since `(aε)^2 = 0`".
+* `not_formallyUnramified`: so the algebra is not formally unramified.
 -/
 
 @[expose] public section
@@ -108,5 +113,43 @@ theorem not_formallySmooth [Nontrivial R] : ¬ Algebra.FormallySmooth R (A R) :=
   -- But `b^2` is the class of `X^2`, which is not zero in `B`.
   rw [hc, mk_X_add_sq] at hb
   exact mk_X_sq_ne_zero hb
+
+open DualNumber
+
+/-- For every `a ∈ R`, the `R`-algebra homomorphism `A → R[ε]` with `x ↦ aε`, where `aε` is
+`algebraMap R R[ε] a * ε`. It exists because `(aε) ^ 2 = 0`. -/
+noncomputable def liftEps (a : R) : A R →ₐ[R] R[ε] :=
+  Ideal.Quotient.liftₐ _ (aeval (algebraMap R R[ε] a * ε)) fun p hp ↦ by
+    obtain ⟨q, rfl⟩ := Ideal.mem_span_singleton'.mp hp
+    rw [map_mul, map_pow, aeval_X, mul_pow, pow_two (ε : R[ε]), eps_mul_eps, mul_zero, mul_zero]
+
+/-- `liftEps a` sends the class `x` of `X` to `aε`. -/
+theorem liftEps_mk_X (a : R) :
+    liftEps a (Ideal.Quotient.mk _ X) = algebraMap R R[ε] a * ε := by
+  rw [← Ideal.Quotient.mkₐ_eq_mk R, ← AlgHom.comp_apply, liftEps, Ideal.Quotient.liftₐ_comp,
+    aeval_X]
+
+/-- The homomorphisms `liftEps a` all lift one map, the one with `x ↦ 0`: their composites with
+`R[ε] → R[ε] ⧸ (ε)` agree, since `aε ∈ (ε)`. -/
+theorem mkₐ_comp_liftEps (a : R) :
+    (Ideal.Quotient.mkₐ R (Ideal.span {ε} : Ideal R[ε])).comp (liftEps a) =
+      (Ideal.Quotient.mkₐ R (Ideal.span {ε} : Ideal R[ε])).comp (liftEps 0) := by
+  refine Ideal.Quotient.algHom_ext R (Polynomial.algHom_ext ?_)
+  simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk, liftEps_mk_X, map_zero, zero_mul]
+  exact Ideal.Quotient.eq_zero_iff_mem.mpr
+    (Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self ε))
+
+/-- **Example 1.3.** The algebra `R[X]/(X^2)` is not formally unramified over a nonzero ring `R`:
+`liftEps 1` and `liftEps 0` are two different lifts of the same map. -/
+theorem not_formallyUnramified [Nontrivial R] : ¬ Algebra.FormallyUnramified R (A R) := by
+  intro _
+  -- The ideal `(ε)` has square zero, so lifts along `R[ε] → R[ε] ⧸ (ε)` are unique, and
+  -- `liftEps 1 = liftEps 0`.
+  have h := Algebra.FormallyUnramified.comp_injective _ (PolynomialLifts.sq_span_eps R)
+    (mkₐ_comp_liftEps 1)
+  -- At `x`, this says that `ε = 1 * ε` equals `0 * ε = 0`, but `ε ≠ 0`.
+  have hε := congr(($h) (Ideal.Quotient.mk _ X))
+  rw [liftEps_mk_X, liftEps_mk_X, map_one, one_mul, map_zero, zero_mul] at hε
+  exact PolynomialLifts.span_eps_ne_bot (Ideal.span_singleton_eq_bot.mpr hε)
 
 end CohenExamples.NotFormallySmooth

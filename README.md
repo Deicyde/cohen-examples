@@ -16,7 +16,7 @@ and the Mathlib commit that it pins.
 | Example | Title | File |
 | --- | --- | --- |
 | 1.2 | Polynomial algebras | [`PolynomialLifts.lean`](CohenExamples/PolynomialLifts.lean) |
-| 1.3 | An algebra that is not formally smooth | [`NotFormallySmooth.lean`](CohenExamples/NotFormallySmooth.lean) |
+| 1.3 | Neither formally smooth nor formally unramified | [`NotFormallySmooth.lean`](CohenExamples/NotFormallySmooth.lean) |
 | 1.8 | Lifts to the dual numbers | [`DualNumbers.lean`](CohenExamples/DualNumbers.lean) |
 | 2.4 | Two coefficient fields | [`TwoCoefficientFields.lean`](CohenExamples/TwoCoefficientFields.lean) |
 | 2.5 | Completeness is needed | [`NoCoefficientField.lean`](CohenExamples/NoCoefficientField.lean) |

@@ -5,22 +5,30 @@ Authors: Jack McCarthy
 -/
 module
 
+public import Mathlib.Algebra.DualNumber
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.RingTheory.Unramified.Basic
 
 /-!
 # Example 1.2: lifts from a polynomial algebra
 
-Example 1.2 of *The Cohen Structure Theorem* says that a polynomial algebra `R[X_j : j ∈ J]` is
-formally smooth over `R`; that statement is Mathlib's instance
-`Algebra.instFormallySmoothMvPolynomial`. This file proves the rest of the example.
+Example 1.2 of *The Cohen Structure Theorem* says that a polynomial algebra `R[X_j : j ∈ J]`, in any
+nonempty set of variables, is formally smooth but not formally unramified over a nonzero ring `R`.
+Formal smoothness is Mathlib's instance `Algebra.instFormallySmoothMvPolynomial`. This file proves
+the rest of the example.
 
 * `CohenExamples.PolynomialLifts.exists_lift`: "Indeed, given `f` as in 1.1, lift each `f(X_j)` to
   some `b_j ∈ B`. The `R`-algebra homomorphism `g` with `g(X_j) = b_j` lifts `f` …". The proof
   makes the two steps, and it uses no hypothesis on the ideal `I`.
-* `CohenExamples.PolynomialLifts.lift_add`: "… each `b_j` may be changed by any element of `I`".
-* `CohenExamples.PolynomialLifts.exists_lift_ne`: "the lift is far from unique": when `I ≠ 0` and
-  there is a variable, two different lifts exist.
+* `CohenExamples.PolynomialLifts.lift_add`: "each `b_j` may be changed by any element of `I`".
+* `CohenExamples.PolynomialLifts.exists_lift_ne`: "The lift is not unique": when `I ≠ 0` and there
+  is a variable, two different lifts exist.
+* `CohenExamples.PolynomialLifts.sq_span_eps` and `CohenExamples.PolynomialLifts.span_eps_ne_bot`:
+  "such as `ε` when `B = R[ε]` with `ε^2 = 0` and `I = (ε)`": this ideal has square zero and is
+  not zero.
+* `CohenExamples.PolynomialLifts.not_formallyUnramified`: so the polynomial algebra is not formally
+  unramified over `R`.
 -/
 
 @[expose] public section
@@ -68,5 +76,31 @@ theorem exists_lift_ne {I : Ideal B} (hI : I ≠ ⊥) [Nonempty σ]
     by_cases hk : k = j <;> simp [i, hk, haI]
   refine ⟨g, aeval fun k ↦ g (X k) + i k, fun h ↦ ha ?_, hg, lift_add hg i hi⟩
   simpa [i] using congr(($h) (X j))
+
+open DualNumber
+
+variable (R) in
+/-- In the ring `R[ε]` of dual numbers, where `ε ^ 2 = 0`, the ideal `(ε)` has square zero. -/
+theorem sq_span_eps : (Ideal.span {ε} : Ideal R[ε]) ^ 2 = ⊥ := by
+  rw [Ideal.span_singleton_pow, Ideal.span_singleton_eq_bot, pow_two, eps_mul_eps]
+
+/-- The ideal `(ε)` of `R[ε]` is not zero when `R` is nonzero: `ε` has second coordinate `1`. -/
+theorem span_eps_ne_bot [Nontrivial R] : (Ideal.span {ε} : Ideal R[ε]) ≠ ⊥ := by
+  rw [Ne, Ideal.span_singleton_eq_bot]
+  intro h
+  simpa using congr(TrivSqZeroExt.snd $h)
+
+/-- **Example 1.2.** A polynomial algebra in a nonempty set of variables is not formally
+unramified over a nonzero ring `R`. In `B = R[ε]`, the ideal `I = (ε)` has square zero and is not
+zero, so a homomorphism to `B ⧸ I` has two different lifts to `B`. -/
+theorem not_formallyUnramified [Nontrivial R] [Nonempty σ] :
+    ¬ Algebra.FormallyUnramified R (MvPolynomial σ R) := by
+  intro _
+  -- In `B = R[ε]`, the ideal `I = (ε)` is not zero, so a homomorphism `f` to `B ⧸ I` has two
+  -- different lifts to `B`.
+  obtain ⟨g, g', hne, hg, hg'⟩ := exists_lift_ne span_eps_ne_bot
+    (aeval (R := R) fun _ : σ ↦ (0 : R[ε] ⧸ (Ideal.span {ε} : Ideal R[ε])))
+  -- But `I ^ 2 = 0`, so lifts to `B` are unique.
+  exact hne (Algebra.FormallyUnramified.comp_injective _ (sq_span_eps R) (hg.trans hg'.symm))
 
 end CohenExamples.PolynomialLifts
