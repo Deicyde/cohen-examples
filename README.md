@@ -2,8 +2,8 @@
 
 Lean 4 proofs of the worked examples in the expository paper
 *The Cohen Structure Theorem*
-([annotated PDF](https://deicyde.github.io/cohen-tauceti/),
-[source](https://github.com/Deicyde/cohen-tauceti)).
+([annotated PDF](https://deicyde.github.io/cohen-structure-theorem/),
+[source](https://github.com/Deicyde/cohen-structure-theorem)).
 In the annotated PDF, each sentence of an example links to the declaration
 here that proves it.
 
