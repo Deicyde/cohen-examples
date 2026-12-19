@@ -19,7 +19,7 @@ For a prime `p`, the ring `ℤ_[p]` is complete for `I = (p)`, and `ℤ_[p] ⧸ 
 `a ^ (1 / p) = a`. The Teichmüller representative `[a]` of `a ∈ 𝔽_p` (Proposition 4.2) is Mathlib's
 `Perfection.teichmuller₀` applied to the compatible sequence `(a, a, a, …)` of `p`-th roots of `a`;
 here it is `teichmullerRep p a`. The first section sets this up for every prime `p`, since
-Example 4.8 uses it too. The second proves the sentences of Example 4.3, one declaration each:
+Example 4.9 uses it too. The second proves the sentences of Example 4.3, one declaration each:
 
 * `quotient_five`: `B ⧸ I = 𝔽₅` and `a ^ (1 / 5) = a`;
 * `tendsto_pow_five_pow`: `[a]` is the limit of `y ^ (5 ^ n)` for every integer `y` with residue

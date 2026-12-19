@@ -10,9 +10,9 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import TauCeti.RingTheory.MvPowerSeries.Evaluation
 
 /-!
-# The structure theorem for a perfect residue field (Theorem 4.9)
+# The structure theorem for a perfect residue field (Theorem 4.10)
 
-This file proves Theorem 4.9 of *The Cohen Structure Theorem*. Let `R` be a complete local ring
+This file proves Theorem 4.10 of *The Cohen Structure Theorem*. Let `R` be a complete local ring
 whose residue field `K` is perfect of characteristic `p`, and let `x : σ → R` be a finite family
 that generates the maximal ideal. Then
 
@@ -39,7 +39,7 @@ theorem p_mem_maximalIdeal [CharP (ResidueField R) p] : (p : R) ∈ maximalIdeal
 
 variable [Fact p.Prime] [IsAdicComplete (maximalIdeal R) R]
 
-/-- **Theorem 4.9**, first part: there is a unique ring homomorphism `s : 𝕎 K →+* R` that induces
+/-- **Theorem 4.10**, first part: there is a unique ring homomorphism `s : 𝕎 K →+* R` that induces
 the identity of the residue field `K`, by Theorem 4.7 with `S = K`, `B = R`, `I = 𝔪` and
 `f = id`. -/
 theorem existsUnique_section [CharP (ResidueField R) p] [PerfectRing (ResidueField R) p] :
@@ -48,7 +48,7 @@ theorem existsUnique_section [CharP (ResidueField R) p] [PerfectRing (ResidueFie
     (p_mem_maximalIdeal p R) (RingHom.id (ResidueField R))
   exact ⟨s, hs.trans (RingHom.id_comp _), fun t ht ↦ hu t (ht.trans (RingHom.id_comp _).symm)⟩
 
-/-- **Theorem 4.9**, second part: if `x` generates the maximal ideal and `s : 𝕎 K →+* R` induces
+/-- **Theorem 4.10**, second part: if `x` generates the maximal ideal and `s : 𝕎 K →+* R` induces
 the identity of `K`, then some surjective ring homomorphism `φ` from power series over `𝕎 K`
 restricts to `s` and sends each `X i` to `x i`. The composite of `s` with the residue map is the
 reduction `𝕎 K →+* K`, which is surjective, so this is Theorem 2.1 with `A = 𝕎 K` and `I = 𝔪`. -/
