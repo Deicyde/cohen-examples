@@ -15,9 +15,9 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import Mathlib.RingTheory.Polynomial.Quotient
 
 /-!
-# The ring `C` of Example 6.2
+# The ring `C` of Example 5.2
 
-Example 6.2 of *The Cohen Structure Theorem* begins: "Let `C` be the completion of the
+Example 5.2 of *The Cohen Structure Theorem* begins: "Let `C` be the completion of the
 localization `ℤ[t]_(p)`, a complete discrete valuation ring with maximal ideal `(p)` and residue
 field `𝔽_p(t)`". This file constructs `C` and proves these claims; the rest of the example is in
 `CohenExamples.TwoCoefficientRings`.
@@ -33,7 +33,7 @@ field `𝔽_p(t)`". This file constructs `C` and proves these claims; the rest o
 * `isCompleteDVR_ringC` collects these claims.
 
 That `C` is a discrete valuation ring comes from a criterion that the text recalls after
-Definition 6.1: in a local ring that is Hausdorff for its maximal ideal `(ϖ)`, every nonzero
+Definition 5.1: in a local ring that is Hausdorff for its maximal ideal `(ϖ)`, every nonzero
 element is a unit times a power of `ϖ` (`exists_pow_mul_eq_of_maximalIdeal_eq_span`). Here
 `ϖ = p`, which is a non-zero-divisor of `C` because `C` is flat over `ℤ[t]_(p)`.
 -/
@@ -123,7 +123,7 @@ instance : (primeIdeal p).IsPrime := by
 abbrev Loc : Type :=
   Localization.AtPrime (primeIdeal p)
 
-/-- The ring `C` of Example 6.2: the completion of `ℤ[t]_(p)` for its maximal ideal. -/
+/-- The ring `C` of Example 5.2: the completion of `ℤ[t]_(p)` for its maximal ideal. -/
 abbrev RingC : Type :=
   AdicCompletion (maximalIdeal (Loc p)) (Loc p)
 

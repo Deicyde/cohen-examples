@@ -13,9 +13,9 @@ public import Mathlib.RingTheory.Unramified.Basic
 public import TauCeti.RingTheory.Ideal.Quotient.SquareZero
 
 /-!
-# Example 1.8: lifts to the dual numbers
+# Example 1.9: lifts to the dual numbers
 
-Example 1.8 of *The Cohen Structure Theorem* runs the proof of Theorem 1.7 for `k = F_p`,
+Example 1.9 of *The Cohen Structure Theorem* runs the proof of Theorem 1.8 for `k = F_p`,
 `L = F_p(t)`, `B = L[ε]` with `ε^2 = 0`, `I = (ε)` and `f = id_L`. Here `L` is `RatFunc (ZMod p)`,
 `t` is `RatFunc.X`, and `a + rε ∈ B` is `inl a + inr r`. The declarations follow the sentences
 of the example.
@@ -32,7 +32,7 @@ of the example.
   not formally unramified over `F_p`".
 
 The extension `lift c` is built directly, as the map `P/Q ↦ P(t + cε)/Q(t + cε)` out of the
-fraction field `L` of `F_p[t]`, rather than by Lemma 1.6: `lift_pow` checks that it extends `ψ`,
+fraction field `L` of `F_p[t]`, rather than by Lemma 1.7: `lift_pow` checks that it extends `ψ`,
 and `eq_lift` that it is the only ring homomorphism with `t ↦ t + cε`. The derivative `h'` is
 defined as the `ε`-coefficient of `lift 1 h`; `deriv_algebraMap` and `deriv_mul` show that it is
 `dh/dt`.
@@ -82,7 +82,7 @@ theorem pow_eq_inl (x : B p) : x ^ p = inl (x.fst ^ p) := by
 theorem natCast_eq_zero : (p : B p) = 0 := by
   rw [← TrivSqZeroExt.inl_natCast, CharP.cast_eq_zero, TrivSqZeroExt.inl_zero]
 
-/-- `Φ(a) = a^p`: the map `Φ : B/I → B` of Lemma 1.5 sends the class of `x ∈ B` to `a^p`, where
+/-- `Φ(a) = a^p`: the map `Φ : B/I → B` of Lemma 1.6 sends the class of `x ∈ B` to `a^p`, where
 `a = x.fst` is the image of `x` in `B/I = L`. -/
 theorem powLift_mk (x : B p) :
     Ideal.Quotient.powLift p natCast_eq_zero sq_I (Ideal.Quotient.mk (I p) x) =
@@ -232,7 +232,7 @@ theorem lift_apply (c h : L p) : lift c h = inl h + inr (c * deriv h) := by
 theorem lift_injective : Function.Injective (lift : L p → L p →+* B p) := fun c c' h ↦ by
   simpa [lift_X] using congr(($h RatFunc.X).snd)
 
-/-- **Example 1.8.** `L = F_p(t)` is not formally unramified over `F_p`. -/
+/-- **Example 1.9.** `L = F_p(t)` is not formally unramified over `F_p`. -/
 theorem not_formallyUnramified : ¬ Algebra.FormallyUnramified (ZMod p) (L p) := by
   intro _
   -- a ring homomorphism `L → B` is `F_p`-linear

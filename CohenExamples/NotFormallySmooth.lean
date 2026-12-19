@@ -10,11 +10,11 @@ public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.RingTheory.Smooth.Basic
 
 /-!
-# Example 1.3: an algebra that is neither formally smooth nor formally unramified
+# Example 1.4: an algebra that is not formally smooth
 
-Example 1.3 of *The Cohen Structure Theorem*: the algebra `A = R[X]/(X^2)` is neither formally
-smooth nor formally unramified over a nonzero ring `R`. The declarations follow the sentences of
-the example.
+Example 1.4 of *The Cohen Structure Theorem*: the algebra `A = R[X]/(X^2)` is not formally smooth
+over a nonzero ring `R`. The declarations follow the sentences of the example; the last one shows
+that `A` is not formally unramified either.
 
 * `B`, `I`, `sq_I` and `quotientEquiv`: "let `B = R[X]/(X^3)` and `I = (X^2)/(X^3)`, so that
   `I^2 = 0` and `B/I = A`".
@@ -97,7 +97,7 @@ theorem mk_X_sq_ne_zero [Nontrivial R] : (Ideal.Quotient.mk _ (X ^ 2) : B R) ≠
   intro h
   simpa using h 2 (by norm_num)
 
-/-- **Example 1.3.** The algebra `R[X]/(X^2)` is not formally smooth over a nonzero ring `R`. -/
+/-- **Example 1.4.** The algebra `R[X]/(X^2)` is not formally smooth over a nonzero ring `R`. -/
 theorem not_formallySmooth [Nontrivial R] : ¬ Algebra.FormallySmooth R (A R) := by
   intro _
   -- Lifts along `B → B/I = A` exist, since `I^2 = 0`: let `g` lift the identity of `A`.
@@ -139,7 +139,7 @@ theorem mkₐ_comp_liftEps (a : R) :
   exact Ideal.Quotient.eq_zero_iff_mem.mpr
     (Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self ε))
 
-/-- **Example 1.3.** The algebra `R[X]/(X^2)` is not formally unramified over a nonzero ring `R`:
+/-- **Example 1.4.** The algebra `R[X]/(X^2)` is not formally unramified over a nonzero ring `R`:
 `liftEps 1` and `liftEps 0` are two different lifts of the same map. -/
 theorem not_formallyUnramified [Nontrivial R] : ¬ Algebra.FormallyUnramified R (A R) := by
   intro _

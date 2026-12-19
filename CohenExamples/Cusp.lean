@@ -17,7 +17,7 @@ public import CohenExamples.Basic
 /-!
 # A cusp
 
-Example 4.3 of *The Cohen Structure Theorem*. Let `K` be a field, and let `R ⊆ K⟦t⟧` be the ring of
+Example 3.3 of *The Cohen Structure Theorem*. Let `K` be a field, and let `R ⊆ K⟦t⟧` be the ring of
 power series with no term of degree `1` (`cusp`).
 
 * `isLocalRing`, `residueFieldEquiv`, `maximalIdeal_eq_span`, `mem_maximalIdeal_iff_le_order`: `R`
@@ -25,9 +25,9 @@ power series with no term of degree `1` (`cusp`).
   of order at least `2`.
 * `mem_maximalIdeal_pow_iff`: for `j ≥ 1`, `𝔪 ^ j` is the set of series of order at least `2 * j`.
 * `isAdicComplete`, `cotangentBasis`, `spanFinrank_maximalIdeal`: hence `R` is complete, the classes
-  of `t ^ 2, t ^ 3` form a basis of `𝔪/𝔪²`, and Theorem 4.2 uses two variables.
+  of `t ^ 2, t ^ 3` form a basis of `𝔪/𝔪²`, and Theorem 3.2 uses two variables.
 * `isCoefficientField_range_algebraMap`, `phi`: the constants are a coefficient field, and by
-  Theorem 3.1, evaluation at `t ^ 2` and `t ^ 3` is a surjection `φ : K⟦X, Y⟧ → R`.
+  Theorem 2.1, evaluation at `t ^ 2` and `t ^ 3` is a surjection `φ : K⟦X, Y⟧ → R`.
 * `cusp_mem_ker_phi`: `Y ^ 2 - X ^ 3 ∈ ker φ`.
 * `eq_mul_add`: replacing `Y ^ 2` by `X ^ 3` in every monomial, as often as possible, changes a
   series by `(Y ^ 2 - X ^ 3) G`, so every series is congruent modulo `Y ^ 2 - X ^ 3` to some
@@ -299,7 +299,7 @@ theorem finrank_cotangentSpace :
     Module.finrank (ResidueField (cusp K)) (CotangentSpace (cusp K)) = 2 := by
   rw [Module.finrank_eq_card_basis (cotangentBasis K), Fintype.card_fin]
 
-/-- **Theorem 4.2 uses two variables**: by Nakayama's lemma, the minimal number of generators of
+/-- **Theorem 3.2 uses two variables**: by Nakayama's lemma, the minimal number of generators of
 `𝔪` is the dimension of `𝔪/𝔪²`. -/
 theorem spanFinrank_maximalIdeal : (maximalIdeal (cusp K)).spanFinrank = 2 := by
   have hfg : (maximalIdeal (cusp K)).FG := by
@@ -330,7 +330,7 @@ theorem span_range_gens : Ideal.span (Set.range (gens K)) = maximalIdeal (cusp K
   rw [maximalIdeal_eq_span, gens, Matrix.range_cons, Matrix.range_cons, Matrix.range_empty,
     Set.union_empty, Set.singleton_union]
 
-/-- **Theorem 3.1: evaluation at `t ^ 2` and `t ^ 3` is a surjection `K⟦X, Y⟧ → R`**, since the
+/-- **Theorem 2.1: evaluation at `t ^ 2` and `t ^ 3` is a surjection `K⟦X, Y⟧ → R`**, since the
 constants are a coefficient field and `t ^ 2, t ^ 3` generate `𝔪`. -/
 theorem exists_phi : ∃ φ : MvPowerSeries (Fin 2) K →+* cusp K, Function.Surjective φ ∧
     φ.comp MvPowerSeries.C = algebraMap K (cusp K) ∧ ∀ i, φ (MvPowerSeries.X i) = gens K i :=
@@ -340,7 +340,7 @@ theorem exists_phi : ∃ φ : MvPowerSeries (Fin 2) K →+* cusp K, Function.Sur
       exact ⟨_, residue_algebraMap_constantCoeff K f⟩)
     (gens K) (span_range_gens K)
 
-/-- The surjection `φ : K⟦X, Y⟧ → R` of Theorem 3.1, the evaluation at `t ^ 2` and `t ^ 3`. -/
+/-- The surjection `φ : K⟦X, Y⟧ → R` of Theorem 2.1, the evaluation at `t ^ 2` and `t ^ 3`. -/
 noncomputable def phi : MvPowerSeries (Fin 2) K →+* cusp K := (exists_phi K).choose
 
 theorem phi_surjective : Function.Surjective (phi K) := (exists_phi K).choose_spec.1

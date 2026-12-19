@@ -12,9 +12,9 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import CohenExamples.Basic
 
 /-!
-# Example 2.5: completeness is needed
+# Example 1.12: completeness is needed
 
-Example 2.5 of *The Cohen Structure Theorem*. Let `R` be the localization of `ℝ[x]` at the
+Example 1.12 of *The Cohen Structure Theorem*. Let `R` be the localization of `ℝ[x]` at the
 maximal ideal `(x² + 1)`. It is a local ring containing `ℝ`, and its residue field is
 `ℝ[x]/(x² + 1) ≅ ℂ`. A ring homomorphism `s : ℂ → R` would give an element `s(i)` of
 `R ⊆ ℝ(x)` with square `-1`. There is none, since the square of a rational function is
@@ -34,7 +34,7 @@ The declarations follow the sentences of the example:
 * `CohenExamples.LocalizationXSqAddOne.not_exists_isCoefficientField`: `R` has no coefficient
   field.
 
-The ring `R` and the element `x` of `R` are used again in Examples 2.6 and 4.4.
+The ring `R` and the element `x` of `R` are used again in Examples 1.13 and 3.4.
 -/
 
 @[expose] public section
@@ -60,7 +60,7 @@ theorem isMaximal_idealXSqAddOne : idealXSqAddOne.IsMaximal := by
 instance : idealXSqAddOne.IsMaximal :=
   isMaximal_idealXSqAddOne
 
-/-- The ring `R` of Example 2.5: the localization of `ℝ[x]` at the maximal ideal `(x² + 1)`. -/
+/-- The ring `R` of Example 1.12: the localization of `ℝ[x]` at the maximal ideal `(x² + 1)`. -/
 abbrev LocalizationXSqAddOne : Type :=
   Localization.AtPrime idealXSqAddOne
 

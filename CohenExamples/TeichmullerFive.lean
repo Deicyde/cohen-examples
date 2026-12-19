@@ -10,16 +10,16 @@ public import Mathlib.NumberTheory.Padics.RingHoms
 public import Mathlib.RingTheory.Teichmuller
 
 /-!
-# Teichmüller representatives in `ℤ₅` (Example 5.3)
+# Teichmüller representatives in `ℤ₅` (Example 4.3)
 
-This file proves Example 5.3 of *The Cohen Structure Theorem*, which computes the Teichmüller
+This file proves Example 4.3 of *The Cohen Structure Theorem*, which computes the Teichmüller
 representatives of the residues modulo `5` in the ring `ℤ₅ = ℤ_[5]` of `5`-adic integers.
 
 For a prime `p`, the ring `ℤ_[p]` is complete for `I = (p)`, and `ℤ_[p] ⧸ I = 𝔽_p` is perfect with
-`a ^ (1 / p) = a`. The Teichmüller representative `[a]` of `a ∈ 𝔽_p` (Proposition 5.2) is Mathlib's
+`a ^ (1 / p) = a`. The Teichmüller representative `[a]` of `a ∈ 𝔽_p` (Proposition 4.2) is Mathlib's
 `Perfection.teichmuller₀` applied to the compatible sequence `(a, a, a, …)` of `p`-th roots of `a`;
 here it is `teichmullerRep p a`. The first section sets this up for every prime `p`, since
-Example 5.8 uses it too. The second proves the sentences of Example 5.3, one declaration each:
+Example 4.8 uses it too. The second proves the sentences of Example 4.3, one declaration each:
 
 * `quotient_five`: `B ⧸ I = 𝔽₅` and `a ^ (1 / 5) = a`;
 * `tendsto_pow_five_pow`: `[a]` is the limit of `y ^ (5 ^ n)` for every integer `y` with residue
@@ -80,7 +80,7 @@ theorem coeff_constPerfection (a : ZMod p) (n : ℕ) :
     Perfection.coeff _ p n (constPerfection p a) = (quotientEquiv p).symm a :=
   rfl
 
-/-- The Teichmüller representative `[a] ∈ ℤ_[p]` of a residue `a ∈ 𝔽_p` (Proposition 5.2). It
+/-- The Teichmüller representative `[a] ∈ ℤ_[p]` of a residue `a ∈ 𝔽_p` (Proposition 4.2). It
 is multiplicative, so it is a homomorphism of monoids with zero. -/
 noncomputable def teichmullerRep : ZMod p →*₀ ℤ_[p] :=
   (Perfection.teichmuller₀ p (Ideal.span {(p : ℤ_[p])})).comp (constPerfection p)
@@ -142,20 +142,20 @@ theorem not_twentyFive_dvd_five : ¬ (25 : ℤ_[5]) ∣ 5 := by
   norm_num at h
   exact h
 
-/-- **Example 5.3, sentence 1.** For `B = ℤ_[5]` and `I = (5)`, `B ⧸ I = 𝔽₅`; and `a ^ (1 / 5) = a`,
+/-- **Example 4.3, sentence 1.** For `B = ℤ_[5]` and `I = (5)`, `B ⧸ I = 𝔽₅`; and `a ^ (1 / 5) = a`,
 since the only `b ∈ 𝔽₅` with `b ^ 5 = a` is `a` itself. -/
 theorem quotient_five :
     Nonempty (ℤ_[5] ⧸ Ideal.span {(5 : ℤ_[5])} ≃+* ZMod 5) ∧
       ∀ a b : ZMod 5, b ^ 5 = a ↔ b = a :=
   ⟨⟨quotientEquiv 5⟩, fun _ b ↦ by rw [ZMod.pow_card]⟩
 
-/-- **Example 5.3, sentence 2.** `[a]` is the limit of `y ^ (5 ^ n)` for every integer `y` with
+/-- **Example 4.3, sentence 2.** `[a]` is the limit of `y ^ (5 ^ n)` for every integer `y` with
 residue `a`. -/
 theorem tendsto_pow_five_pow (a : ZMod 5) (y : ℤ) (hy : (y : ZMod 5) = a) :
     Tendsto (fun n : ℕ ↦ (y : ℤ_[5]) ^ 5 ^ n) atTop (𝓝 (teichmullerRep 5 a)) :=
   tendsto_pow_teichmullerRep 5 a y hy
 
-/-- **Example 5.3, sentence 3.** For `a = 2` the sequence begins `2`, `2 ^ 5 = 32`, `2 ^ 25`, so
+/-- **Example 4.3, sentence 3.** For `a = 2` the sequence begins `2`, `2 ^ 5 = 32`, `2 ^ 25`, so
 `[2]` is congruent to `2`, `7` and `57` modulo `5`, `25` and `125`. -/
 theorem teichmullerRep_two_congr :
     (2 : ℤ) ^ 5 = 32 ∧ (5 : ℤ_[5]) ∣ teichmullerRep 5 2 - 2 ∧
@@ -173,7 +173,7 @@ theorem teichmullerRep_two_congr :
   · -- `2 ^ 25 = 33554432 ≡ 57` modulo `125`
     exact dvd_sub_of_dvd_sub 268435 h2 (by norm_num)
 
-/-- **Example 5.3, sentence 4.** `[4] = lim (-1) ^ (5 ^ n) = -1`, so `[2] ^ 2 = [4] = -1`; the
+/-- **Example 4.3, sentence 4.** `[4] = lim (-1) ^ (5 ^ n) = -1`, so `[2] ^ 2 = [4] = -1`; the
 representative `[2]` is the square root of `-1` in `ℤ_[5]` that is congruent to `2` modulo `5`; and
 `57 ^ 2 = 3249 ≡ -1 (mod 125)`. -/
 theorem teichmullerRep_two_sq :
@@ -207,7 +207,7 @@ theorem teichmullerRep_two_sq :
   · rintro rfl
     exact ⟨h24.trans h4, teichmullerRep_two_congr.2.1⟩
 
-/-- **Example 5.3, sentence 5.** The representatives of the nonzero residues are the fourth roots of
+/-- **Example 4.3, sentence 5.** The representatives of the nonzero residues are the fourth roots of
 unity `1 = [1]`, `[2]`, `-1 = [4]` and `-[2] = [3]`. -/
 theorem teichmullerRep_fourth_roots :
     (teichmullerRep 5 1 = 1 ∧ teichmullerRep 5 3 = -teichmullerRep 5 2 ∧
@@ -247,7 +247,7 @@ theorem teichmullerRep_fourth_roots :
     · exact ⟨4, by decide, h4⟩
     · exact ⟨3, by decide, h3⟩
 
-/-- **Example 5.3, sentence 6.** The map `[·]` is not additive, since `[1] + [1] = 2 ≠ [2]`. -/
+/-- **Example 4.3, sentence 6.** The map `[·]` is not additive, since `[1] + [1] = 2 ≠ [2]`. -/
 theorem teichmullerRep_not_additive :
     teichmullerRep 5 1 + teichmullerRep 5 1 = 2 ∧ (2 : ℤ_[5]) ≠ teichmullerRep 5 2 ∧
       teichmullerRep 5 (1 + 1) ≠ teichmullerRep 5 1 + teichmullerRep 5 1 := by

@@ -11,9 +11,9 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Unramified.Basic
 
 /-!
-# Example 1.2: lifts from a polynomial algebra
+# Example 1.3: lifts from a polynomial algebra
 
-Example 1.2 of *The Cohen Structure Theorem* says that a polynomial algebra `R[X_j : j ∈ J]`, in any
+Example 1.3 of *The Cohen Structure Theorem* says that a polynomial algebra `R[X_j : j ∈ J]`, in any
 nonempty set of variables, is formally smooth but not formally unramified over a nonzero ring `R`.
 Formal smoothness is Mathlib's instance `Algebra.instFormallySmoothMvPolynomial`. This file proves
 the rest of the example.
@@ -90,7 +90,7 @@ theorem span_eps_ne_bot [Nontrivial R] : (Ideal.span {ε} : Ideal R[ε]) ≠ ⊥
   intro h
   simpa using congr(TrivSqZeroExt.snd $h)
 
-/-- **Example 1.2.** A polynomial algebra in a nonempty set of variables is not formally
+/-- **Example 1.3.** A polynomial algebra in a nonempty set of variables is not formally
 unramified over a nonzero ring `R`. In `B = R[ε]`, the ideal `I = (ε)` has square zero and is not
 zero, so a homomorphism to `B ⧸ I` has two different lifts to `B`. -/
 theorem not_formallyUnramified [Nontrivial R] [Nonempty σ] :

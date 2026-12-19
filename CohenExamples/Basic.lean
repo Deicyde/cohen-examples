@@ -10,7 +10,7 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 /-!
 # Coefficient fields
 
-Definition 2.1 of *The Cohen Structure Theorem*: a coefficient field of a local ring `R` is a
+In the introduction of *The Cohen Structure Theorem*, a coefficient field of a local ring `R` is a
 subring that the residue map sends isomorphically onto the residue field `K`. Equivalently, it
 is the image of a section of the residue map, a ring homomorphism `K →+* R` whose composite with
 the residue map is the identity. TauCeti states its theorems for sections

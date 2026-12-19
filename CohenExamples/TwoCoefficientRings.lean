@@ -12,12 +12,12 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 public import Mathlib.RingTheory.PowerSeries.Trunc
 
 /-!
-# Example 6.2: two coefficient rings
+# Example 5.2: two coefficient rings
 
-Definition 6.1 and Example 6.2 of *The Cohen Structure Theorem*. A *coefficient ring* of a local
+Definition 5.1 and Example 5.2 of *The Cohen Structure Theorem*. A *coefficient ring* of a local
 ring `R` with residue field `K` of characteristic `p` is a subring `V ⊆ R` that is a complete
 local ring with maximal ideal `V ∩ 𝔪 = pV` and that the residue map sends onto `K`
-(`CohenExamples.IsCoefficientRing`). Example 6.2 shows that a coefficient ring need not be
+(`CohenExamples.IsCoefficientRing`). Example 5.2 shows that a coefficient ring need not be
 unique. Its sentences match the declarations of this file and of
 `CohenExamples.CompletedLocalization` as follows.
 
@@ -54,7 +54,7 @@ section Definition
 
 variable {R : Type*} [CommRing R] [IsLocalRing R]
 
-/-- **Definition 6.1.** A *coefficient ring* of a local ring `R`, whose residue field `K` has
+/-- **Definition 5.1.** A *coefficient ring* of a local ring `R`, whose residue field `K` has
 characteristic `p`, is a subring `V ⊆ R` that is a complete local ring with maximal ideal
 `V ∩ 𝔪 = pV` and that the residue map sends onto `K`. -/
 structure IsCoefficientRing (V : Subring R) : Prop where
@@ -209,7 +209,7 @@ end PowerSeries
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- The ring `R = C⟦X⟧` of Example 6.2. -/
+/-- The ring `R = C⟦X⟧` of Example 5.2. -/
 abbrev RingR : Type :=
   (RingC p)⟦X⟧
 

@@ -14,7 +14,7 @@ public import CohenExamples.Basic
 /-!
 # A subfield that lies in no coefficient field
 
-Example 2.7 of *The Cohen Structure Theorem*. By Theorems 1.7 and 2.2, every perfect subfield of a
+Example 1.14 of *The Cohen Structure Theorem*. By Theorems 1.2 and 1.8, every perfect subfield of a
 complete local ring lies in a coefficient field (`exists_isCoefficientField_le`). An imperfect one
 need not. Let `K = 𝔽_p(τ)`, let `R = K⟦u⟧`, and let `t = τ ^ p - u` (`t`).
 
@@ -24,9 +24,9 @@ need not. Let `K = 𝔽_p(τ)`, let `R = K⟦u⟧`, and let `t = τ ^ p - u` (`t
 * `t_notMem`: `(τ + w) ^ p = τ ^ p + w ^ p` and `t` have the same residue `τ ^ p`, so if both lie in
   a coefficient field they are equal, and `u = -w ^ p ∈ (u ^ p)`, which is false.
 * `not_exists_isCoefficientField_le`: so no coefficient field contains `k`.
-* `not_formallySmooth`, `not_formallySmooth_ratFunc`: by Theorem 2.2, the residue field `K` is not
+* `not_formallySmooth`, `not_formallySmooth_ratFunc`: by Theorem 1.2, the residue field `K` is not
   formally smooth over `k`, which acts on `K` through its image `𝔽_p(τ ^ p)`.
-* `not_perfectField`: Theorem 1.7 needs `k` to be perfect, and `k = 𝔽_p(t)` is not.
+* `not_perfectField`: Theorem 1.8 needs `k` to be perfect, and `k = 𝔽_p(t)` is not.
 
 Lean writes `X` for the variable `u` of `R`, `RatFunc.X` for `τ` and for the variable `T` of
 `k = 𝔽_p(T)`, and `ResidueField R` for `K`.
@@ -48,14 +48,14 @@ section Perfect
 variable (k R : Type*) [Field k] [PerfectField k] [CommRing R] [IsLocalRing R] [Algebra k R]
   [IsAdicComplete (maximalIdeal R) R]
 
-/-- **Theorems 1.7 and 2.2: a perfect subfield lies in a coefficient field.** The residue field of
+/-- **Theorems 1.2 and 1.8: a perfect subfield lies in a coefficient field.** The residue field of
 `R` is formally smooth over the perfect field `k`, so `R` has a `k`-algebra section of the residue
 map, whose image is a coefficient field containing `k`. -/
 theorem exists_isCoefficientField_le :
     ∃ F : Subring R, IsCoefficientField F ∧ (algebraMap k R).range ≤ F := by
-  -- Theorem 1.7: the residue field is formally smooth over the perfect field `k`
+  -- Theorem 1.8: the residue field is formally smooth over the perfect field `k`
   have : Algebra.FormallySmooth k (ResidueField R) := TauCeti.formallySmooth_of_perfectField
-  -- Theorem 2.2: so the residue map has a `k`-algebra section
+  -- Theorem 1.2: so the residue map has a `k`-algebra section
   let s := TauCeti.residueFieldSection k R
   refine ⟨s.toRingHom.range, isCoefficientField_range (TauCeti.residue_residueFieldSection k R),
     ?_⟩
@@ -148,10 +148,10 @@ theorem not_exists_isCoefficientField_le :
   rintro ⟨F, hF, hk⟩
   exact t_notMem p hF (hk ⟨RatFunc.X, fieldEmbedding_X p⟩)
 
-/-- **Theorem 2.2: `K` is not formally smooth over `k`.** Here `k` is any ring mapping to `R` with
+/-- **Theorem 1.2: `K` is not formally smooth over `k`.** Here `k` is any ring mapping to `R` with
 `t` in its image, such as `𝔽_p(t)` (`not_formallySmooth_ratFunc`), and the residue field `K` of `R`
 is a `k`-algebra through the residue map, which sends `t` to `τ ^ p` (`constantCoeff_t`). If `K`
-were formally smooth over `k`, Theorem 2.2 would give a coefficient field containing the image of
+were formally smooth over `k`, Theorem 1.2 would give a coefficient field containing the image of
 `k`, and so `t`. -/
 theorem not_formallySmooth (k : Type*) [CommRing k] [Algebra k (RatFunc (ZMod p))⟦X⟧]
     (ht : t p ∈ Set.range (algebraMap k (RatFunc (ZMod p))⟦X⟧)) :
@@ -169,7 +169,7 @@ theorem not_formallySmooth_ratFunc :
   letI := (fieldEmbedding p).toAlgebra
   not_formallySmooth p _ ⟨RatFunc.X, fieldEmbedding_X p⟩
 
-/-- **`k = 𝔽_p(t)` is not perfect**, so Theorem 1.7 does not apply to it: `t` is not a `p`-th power,
+/-- **`k = 𝔽_p(t)` is not perfect**, so Theorem 1.8 does not apply to it: `t` is not a `p`-th power,
 since the degree of a `p`-th power is divisible by `p`. -/
 theorem not_perfectField : ¬ PerfectField (RatFunc (ZMod p)) := by
   intro _

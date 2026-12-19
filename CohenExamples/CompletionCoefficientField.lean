@@ -13,14 +13,14 @@ public import TauCeti.RingTheory.LocalRing.CoefficientField
 public import CohenExamples.NoCoefficientField
 
 /-!
-# Example 2.6: a coefficient field of the completion
+# Example 1.13: a coefficient field of the completion
 
-Example 2.6 of *The Cohen Structure Theorem*. By Theorem 2.3, the completion `R̂ = lim R/𝔪ⁿ`
-of the ring `R` of Example 2.5 has a coefficient field. To find one, let `u = x² + 1`, so that
+Example 1.13 of *The Cohen Structure Theorem*. By Theorem 1.10, the completion `R̂ = lim R/𝔪ⁿ`
+of the ring `R` of Example 1.12 has a coefficient field. To find one, let `u = x² + 1`, so that
 `x² = -(1 - u)`. The binomial series `(1 - u)^(-1/2) = ∑ binom(2n, n) (u/4)ⁿ` converges in `R̂`,
 and `ι = x (1 - u)^(-1/2) = x (1 + u/2 + 3u²/8 + ⋯)` satisfies `ι² = x²/(1 - u) = -1`. Thus
 `ℝ + ℝι` is a coefficient field of `R̂`. The partial sums `x, x + xu/2, …` represent the values
-`s₁(i), s₂(i), …` of the lifts `sₙ` in the proof of Theorem 2.2 with `k = ℝ`, and each comes from
+`s₁(i), s₂(i), …` of the lifts `sₙ` in the proof of Theorem 1.2 with `k = ℝ`, and each comes from
 the one before by the Newton step at the start of Section 1; the first step is
 `x - (x² + 1)/(2x) = x + xu/(2(1 - u)) ≡ x + xu/2 (mod u²)`.
 
@@ -255,7 +255,7 @@ theorem sub_approx_mem_of_sq_add_one_mem {n : ℕ} (hn : 1 ≤ n) {b : Localizat
   | base => simpa [approx_one_two.1] using hx
   | succ n hn ih => exact sub_approx_succ_mem hn (ih (Ideal.pow_le_pow_right n.le_succ hb)) hb
 
-/-- The lift `sₙ : ℂ → R/𝔪ⁿ` in the proof of Theorem 2.2, sending `i` to the class of `bₙ`. -/
+/-- The lift `sₙ : ℂ → R/𝔪ⁿ` in the proof of Theorem 1.2, sending `i` to the class of `bₙ`. -/
 noncomputable def liftMod (n : ℕ) :
     ℂ →ₐ[ℝ] LocalizationXSqAddOne ⧸ maximalIdeal LocalizationXSqAddOne ^ n :=
   Complex.lift ⟨Ideal.Quotient.mk _ (approx n), by
@@ -338,13 +338,13 @@ end LocalizationXSqAddOne
 
 /-! ### The completion `R̂` -/
 
-/-- The completion `R̂ = lim R/𝔪ⁿ` of the ring `R` of Example 2.5. -/
+/-- The completion `R̂ = lim R/𝔪ⁿ` of the ring `R` of Example 1.12. -/
 abbrev CompletionXSqAddOne : Type :=
   AdicCompletion (maximalIdeal LocalizationXSqAddOne) LocalizationXSqAddOne
 
 namespace CompletionXSqAddOne
 
-/-- By Theorem 2.3, `R̂` has a coefficient field. -/
+/-- By Theorem 1.10, `R̂` has a coefficient field. -/
 theorem exists_isCoefficientField : ∃ k : Subring CompletionXSqAddOne, IsCoefficientField k := by
   obtain ⟨s, hs⟩ := TauCeti.exists_residueFieldSection ℝ CompletionXSqAddOne
   exact ⟨_, isCoefficientField_range hs⟩

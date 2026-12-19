@@ -13,9 +13,9 @@ public import TauCeti.RingTheory.LocalRing.CoefficientField
 public import TauCeti.RingTheory.Smooth.Field
 
 /-!
-# Example 2.4: two coefficient fields
+# Example 1.11: two coefficient fields
 
-Example 2.4 of *The Cohen Structure Theorem*: for `K = F_p(t)`, the complete local ring
+Example 1.11 of *The Cohen Structure Theorem*: for `K = F_p(t)`, the complete local ring
 `R = K⟦x⟧` has two coefficient fields, the constants and the image of the section `s : K → R`
 with `t ↦ t + x`, so `K` is not formally unramified over `F_p`. Here `K` is `RatFunc (ZMod p)`,
 `t` is `RatFunc.X`, `x` is `PowerSeries.X`, and `s` is `shiftSection`. The declarations follow
@@ -34,11 +34,11 @@ the sentences of the example.
   image `F_p(t + x)` is a coefficient field that does not contain `t`, because its only element
   with residue `t` is `t + x`".
 * `not_formallyUnramified`: "By 2.2 with `k = F_p`, the field `K` is therefore not formally
-  unramified over `F_p`", through `TauCeti.eq_residueFieldSection` and Theorem 1.7
+  unramified over `F_p`", through `TauCeti.eq_residueFieldSection` and Theorem 1.8
   (`TauCeti.formallySmooth_of_perfectField`).
 * `mod2`, `ker_mod2`, `mod2_X`, `mod2_comp_C` and `mod2_comp_shiftSection`: "modulo `x^2`, the
   two sections are the lifts of 1.8 with `c = 0` and `c = 1`, for `ε = x`", where the lifts of
-  Example 1.8 are `CohenExamples.DualNumbers.lift`.
+  Example 1.9 are `CohenExamples.DualNumbers.lift`.
 -/
 
 @[expose] public section
@@ -150,11 +150,11 @@ theorem C_X_notMem : C (RatFunc.X : K p) ∉ (shiftSection (p := p)).range := fu
   have h' := eq_of_constantCoeff_eq_X h (constantCoeff_C _)
   exact X_ne_zero (R := K p) (by linear_combination (-1 : R p) * h')
 
-/-- **Example 2.4.** By Theorem 2.2 with `k = F_p`, the field `K = F_p(t)` is not formally
+/-- **Example 1.11.** By Theorem 1.2 with `k = F_p`, the field `K = F_p(t)` is not formally
 unramified over `F_p`. -/
 theorem not_formallyUnramified : ¬ Algebra.FormallyUnramified (ZMod p) (K p) := by
   intro _
-  -- the residue field `K` of `R` is formally smooth over the perfect field `F_p` by Theorem 1.7,
+  -- the residue field `K` of `R` is formally smooth over the perfect field `F_p` by Theorem 1.8,
   -- and formally unramified by assumption
   have : Algebra.FormallySmooth (ZMod p) (ResidueField (R p)) :=
     TauCeti.formallySmooth_of_perfectField
@@ -171,7 +171,7 @@ theorem not_formallyUnramified : ¬ Algebra.FormallyUnramified (ZMod p) (K p) :=
   have hsec {s : K p →+* R p} (hs : ∀ a, constantCoeff (s a) = a) (a : ResidueField (R p)) :
       residue (R p) (toAlgHom s a) = a :=
     (residueFieldEquiv p).injective (by rw [residueFieldEquiv_residue]; exact hs _)
-  -- by Theorem 2.2, the constant section and `s` are equal
+  -- by Theorem 1.2, the constant section and `s` are equal
   have h := (TauCeti.eq_residueFieldSection (ZMod p) (R p) (hsec constantCoeff_C)).trans
     (TauCeti.eq_residueFieldSection (ZMod p) (R p) (hsec constantCoeff_shiftSection)).symm
   -- so `t` lies in the image of `s`, a contradiction

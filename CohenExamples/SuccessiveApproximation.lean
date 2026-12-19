@@ -15,17 +15,17 @@ public import Mathlib.RingTheory.PowerSeries.Trunc
 public import TauCeti.RingTheory.MvPowerSeries.Evaluation
 
 /-!
-# Successive approximation (Example 3.2)
+# Successive approximation (Example 2.2)
 
-This file proves Example 3.2 of *The Cohen Structure Theorem*, two instances of Theorem 3.1: if `R`
+This file proves Example 2.2 of *The Cohen Structure Theorem*, two instances of Theorem 2.1: if `R`
 is complete for an ideal `I`, `A → R ⧸ I` is surjective and `x₁, …, x_n` generate `I`, then
-`X_i ↦ x_i` defines a surjection `A⟦X₁, …, X_n⟧ → R`. Theorem 3.1 is TauCeti's
+`X_i ↦ x_i` defines a surjection `A⟦X₁, …, X_n⟧ → R`. Theorem 2.1 is TauCeti's
 `MvPowerSeries.exists_surjective_ringHom_of_isAdicComplete`, used here with one variable.
 
 Part (a) takes `R = ℤ_[p]`, `I = (p)` and `A = ℤ`:
 
 * `isAdicComplete_span_p`: `ℤ_[p]` is complete for `(p)`;
-* `exists_surjection_hasSum`: Theorem 3.1 gives a surjection `ℤ⟦X⟧ → ℤ_[p]` with `X ↦ p`, so
+* `exists_surjection_hasSum`: Theorem 2.1 gives a surjection `ℤ⟦X⟧ → ℤ_[p]` with `X ↦ p`, so
   every `p`-adic integer is a convergent sum `∑ a_n p ^ n` with `a_n ∈ ℤ`;
 * `oneThird_first_digits`: for `y = 1 / 3` in `ℤ_[5]`, `a₀ = 2`, `(y - 2) / 5 = -1 / 3` and
   `a₁ = 3`;
@@ -40,7 +40,7 @@ Part (b) takes a field `K`, `A = K`, `R = K⟦t⟧` and `x₁ = t + t ^ 2`. Both
   and `-5 t ^ 4 - 6 t ^ 5 - 2 t ^ 6`, in `I ^ 2`, `I ^ 3` and `I ^ 4`;
 * `catalanSolution_spec`: the result is `F = X - X ^ 2 + 2 X ^ 3 - 5 X ^ 4 + 14 X ^ 5 - ⋯`, the
   solution of `F + F ^ 2 = X` without constant term; its coefficients are `±` the Catalan numbers,
-  its truncations are `F₂, F₃, F₄`, and the surjection of Theorem 3.1 sends it to `t`.
+  its truncations are `F₂, F₃, F₄`, and the surjection of Theorem 2.1 sends it to `t`.
 -/
 
 @[expose] public section
@@ -53,7 +53,7 @@ section Padic
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- **Example 3.2(a), sentence 1.** The ring `R = ℤ_[p]` is complete for `I = (p)`. -/
+/-- **Example 2.2(a), sentence 1.** The ring `R = ℤ_[p]` is complete for `I = (p)`. -/
 theorem isAdicComplete_span_p : IsAdicComplete (Ideal.span {(p : ℤ_[p])}) ℤ_[p] := by
   rw [← PadicInt.maximalIdeal_eq_span_p]
   infer_instance
@@ -95,13 +95,13 @@ theorem hasSum_coeff_mul_pow (φ : ℤ⟦X⟧ →+* ℤ_[p]) (hφ : φ X = p) (F
   rw [h, add_sub_cancel_right]
   exact dvd_mul_right _ _
 
-/-- **Example 3.2(a), sentence 2.** Theorem 3.1 gives a surjection `ℤ⟦X⟧ → ℤ_[p]` with `X ↦ p`, so
+/-- **Example 2.2(a), sentence 2.** Theorem 2.1 gives a surjection `ℤ⟦X⟧ → ℤ_[p]` with `X ↦ p`, so
 every `p`-adic integer `y` is a sum `∑ a_n p ^ n` with `a_n ∈ ℤ`, converging in `ℤ_[p]`. -/
 theorem exists_surjection_hasSum :
     (∃ φ : ℤ⟦X⟧ →+* ℤ_[p], Function.Surjective φ ∧ φ X = p) ∧
       ∀ y : ℤ_[p], ∃ a : ℕ → ℤ, HasSum (fun n ↦ (a n : ℤ_[p]) * (p : ℤ_[p]) ^ n) y := by
   have := isAdicComplete_span_p p
-  -- Theorem 3.1 with `A = ℤ`, `x₁ = p`: every class modulo `p` contains an integer
+  -- Theorem 2.1 with `A = ℤ`, `x₁ = p`: every class modulo `p` contains an integer
   obtain ⟨φ, hsurj, -, hX⟩ := MvPowerSeries.exists_surjective_ringHom_of_isAdicComplete
     (σ := Unit) (I := Ideal.span {(p : ℤ_[p])}) (Int.castRingHom ℤ_[p])
     (fun q ↦ by
@@ -151,7 +151,7 @@ theorem five_dvd_sub_iff {x : ℤ_[5]} {c : ℕ} (hc : c < 5) (h : (5 : ℤ_[5])
   have := (PadicInt.pow_p_dvd_int_iff (p := 5) 1 (c - a)).1 (by simpa using h5)
   omega
 
-/-- **Example 3.2(a), sentence 4.** For `y = 1 / 3` in `ℤ_[5]` and digits `a_n ∈ {0, …, 4}`, first
+/-- **Example 2.2(a), sentence 4.** For `y = 1 / 3` in `ℤ_[5]` and digits `a_n ∈ {0, …, 4}`, first
 `3 * 2 ≡ 1 (mod 5)` gives `a₀ = 2`, the only digit with `y ≡ a₀ (mod 5)`; then
 `(y - 2) / 5 = -1 / 3` and `3 * 3 ≡ -1 (mod 5)` give `a₁ = 3`, the only digit with
 `(y - 2) / 5 ≡ a₁ (mod 5)`. -/
@@ -190,7 +190,7 @@ theorem three_mul_sum_oneThirdDigit (n : ℕ) :
       simp only [oneThirdDigit, hn, hn', ↓reduceIte, one_ne_zero]
       ring
 
-/-- **Example 3.2(a), sentence 5.** Continuing, `1 / 3 = 2 + 3 * 5 + 5 ^ 2 + 3 * 5 ^ 3 + 5 ^ 4 + ⋯`:
+/-- **Example 2.2(a), sentence 5.** Continuing, `1 / 3 = 2 + 3 * 5 + 5 ^ 2 + 3 * 5 ^ 3 + 5 ^ 4 + ⋯`:
 the digits are `2, 3, 1, 3, 1, …`, in `{0, …, 4}`, and their series converges to `1 / 3` in `ℤ_[5]`;
 indeed `3 * (2 + 3 * 5 + 5 ^ 2) = 126 ≡ 1 (mod 5 ^ 3)`. -/
 theorem hasSum_oneThird :
@@ -219,7 +219,7 @@ section PowerSeriesExample
 
 variable (K : Type*) [Field K]
 
-/-- **Example 3.2(b), sentence 1.** The ring `R = K⟦t⟧` is complete for `I = (t)`, and
+/-- **Example 2.2(b), sentence 1.** The ring `R = K⟦t⟧` is complete for `I = (t)`, and
 `x₁ = t + t ^ 2` generates `I`, since `t + t ^ 2 = t (1 + t)` with `1 + t` a unit. -/
 theorem complete_span_X_add_X_sq :
     IsAdicComplete (Ideal.span {(X : K⟦X⟧)}) K⟦X⟧ ∧
@@ -231,7 +231,7 @@ theorem complete_span_X_add_X_sq :
   rw [show (X + X ^ 2 : K⟦X⟧) = X * (1 + X) by ring]
   exact Ideal.span_singleton_mul_right_unit hu X
 
-/-- **Example 3.2(b), sentence 2.** With `η : K[X] → K⟦t⟧` the evaluation at `x₁ = t + t ^ 2`, the
+/-- **Example 2.2(b), sentence 2.** With `η : K[X] → K⟦t⟧` the evaluation at `x₁ = t + t ^ 2`, the
 approximations `F₂ = X`, `F₃ = X - X ^ 2` and `F₄ = X - X ^ 2 + 2 X ^ 3` have errors `t - η(F_m)`
 equal to `-t ^ 2`, `2 t ^ 3 + t ^ 4` and `-5 t ^ 4 - 6 t ^ 5 - 2 t ^ 6`, which lie in `I ^ 2`,
 `I ^ 3` and `I ^ 4` for `I = (t)`. -/
@@ -285,7 +285,7 @@ theorem eq_catalanSolution (H : K⟦X⟧) (h0 : constantCoeff H = 0) (hH : H + H
     simpa [h0, constantCoeff_catalanSolution] using congrArg constantCoeff h1
   exact sub_eq_zero.1 ((mul_eq_zero.1 h).resolve_right hne)
 
-/-- Theorem 3.1 with `A = K` and `x₁ = t + t ^ 2` gives a surjection `φ : K⟦X⟧ → K⟦t⟧` with
+/-- Theorem 2.1 with `A = K` and `x₁ = t + t ^ 2` gives a surjection `φ : K⟦X⟧ → K⟦t⟧` with
 `X ↦ t + t ^ 2`. -/
 theorem exists_surjection_X_add_X_sq :
     ∃ φ : K⟦X⟧ →+* K⟦X⟧, Function.Surjective φ ∧ φ.comp C = C ∧ φ X = X + X ^ 2 := by
@@ -331,10 +331,10 @@ theorem trunc_catalanSolution :
       catalan_three, hc4, map_zero, map_mul, map_pow, map_neg, map_one, map_natCast]
     ring
 
-/-- **Example 3.2(b), sentence 3.** The result is
+/-- **Example 2.2(b), sentence 3.** The result is
 `F = X - X ^ 2 + 2 X ^ 3 - 5 X ^ 4 + 14 X ^ 5 - ⋯`, the solution of `F + F ^ 2 = X` without
 constant term; up to sign, its coefficients are the Catalan numbers. Its truncations are the
-approximations `F₂, F₃, F₄`, and the surjection of Theorem 3.1 sends it to `t`. -/
+approximations `F₂, F₃, F₄`, and the surjection of Theorem 2.1 sends it to `t`. -/
 theorem catalanSolution_spec :
     (constantCoeff (catalanSolution K) = 0 ∧ catalanSolution K + catalanSolution K ^ 2 = X) ∧
       (∀ H : K⟦X⟧, constantCoeff H = 0 → H + H ^ 2 = X → H = catalanSolution K) ∧

@@ -13,16 +13,16 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 public import TauCeti.RingTheory.MvPowerSeries.Evaluation
 
 /-!
-# A ramified extension of `ℤ_[p]` (Example 5.10)
+# A ramified extension of `ℤ_[p]` (Example 4.10)
 
-This file proves Example 5.10 of *The Cohen Structure Theorem*, which presents the ring
+This file proves Example 4.10 of *The Cohen Structure Theorem*, which presents the ring
 `R = ℤ_[p][√p]` as a quotient of `ℤ_[p]⟦X⟧`. Here `R` is `PadicIntSqrt p`, the ring
 `AdjoinRoot (X ^ 2 - p)` over `ℤ_[p]`, and `√p` is `sqrtP p`, the class of `X`.
 
 * `complete_local`: `R = ℤ_[p] ⊕ ℤ_[p] √p`, and `R` is a complete local ring with maximal ideal
   `(√p)` and residue field `𝔽_p`;
 * `exists_surjection`: `X ↦ √p` defines a surjection `φ : ℤ_[p]⟦X⟧ → R`. The text obtains it from
-  Proposition 5.9 and `W(𝔽_p) ≅ ℤ_[p]`; here it comes directly from Theorem 3.1 (TauCeti's
+  Theorem 4.9 and `W(𝔽_p) ≅ ℤ_[p]`; here it comes directly from Theorem 2.1 (TauCeti's
   `MvPowerSeries.exists_surjective_ringHom_of_isAdicComplete`) with `A = ℤ_[p]`;
 * `eq_mul_add`: replacing `X ^ 2` by `p` in every monomial changes `F = ∑ a_j X ^ j` by
   `(X ^ 2 - p) G`, where the coefficient of `X ^ d` in `G` is `∑_{i ≥ 0} a_{d + 2 + 2 i} p ^ i`;
@@ -233,7 +233,7 @@ instance isAdicComplete : IsAdicComplete (Ideal.span {sqrtP p}) (PadicIntSqrt p)
         ⟨(padicInt_sModEq_iff p _ _ _).1 (hA n), (padicInt_sModEq_iff p _ _ _).1 (hB n)⟩
     simpa using add_mem h1 (Ideal.pow_le_pow_right (by omega : n ≤ 2 * n) h2)
 
-/-- **Example 5.10, sentence 1.** `R = ℤ_[p][√p] = ℤ_[p] ⊕ ℤ_[p] √p`, where `√p ^ 2 = p`, is a
+/-- **Example 4.10, sentence 1.** `R = ℤ_[p][√p] = ℤ_[p] ⊕ ℤ_[p] √p`, where `√p ^ 2 = p`, is a
 complete local ring with maximal ideal `(√p)` and residue field `𝔽_p`. -/
 theorem complete_local :
     sqrtP p ^ 2 = p ∧
@@ -253,7 +253,7 @@ theorem complete_local :
   · rw [maximalIdeal_eq]
     infer_instance
 
-/-- **Example 5.10, sentence 2.** `X ↦ √p` defines a surjection `φ : ℤ_[p]⟦X⟧ → R`, by Theorem 3.1
+/-- **Example 4.10, sentence 2.** `X ↦ √p` defines a surjection `φ : ℤ_[p]⟦X⟧ → R`, by Theorem 2.1
 with `A = ℤ_[p]`, `I = (√p)` and `x₁ = √p`. -/
 theorem exists_surjection :
     ∃ φ : ℤ_[p]⟦X⟧ →+* PadicIntSqrt p, Function.Surjective φ ∧ φ.comp C = ι ∧
@@ -294,7 +294,7 @@ theorem tsum_eq_coeff_add (F : ℤ_[p]⟦X⟧) (d : ℕ) :
 noncomputable def quotientSeries (F : ℤ_[p]⟦X⟧) : ℤ_[p]⟦X⟧ :=
   PowerSeries.mk fun d ↦ ∑' i, coeff (d + 2 + 2 * i) F * (p : ℤ_[p]) ^ i
 
-/-- **Example 5.10, sentence 3.** Replacing `X ^ 2` by `p` in every monomial of `F = ∑ a_j X ^ j`
+/-- **Example 4.10, sentence 3.** Replacing `X ^ 2` by `p` in every monomial of `F = ∑ a_j X ^ j`
 gives `a + b X` with `a = ∑ a_{2 i} p ^ i` and `b = ∑ a_{2 i + 1} p ^ i`, and changes `F` by
 `(X ^ 2 - p) G`, where the coefficient of `X ^ d` in `G` is `∑_{i ≥ 0} a_{d + 2 + 2 i} p ^ i`. All
 these sums converge in `ℤ_[p]`. -/
@@ -327,7 +327,7 @@ theorem eq_mul_add (F : ℤ_[p]⟦X⟧) :
       ↓reduceIte] at h ⊢
     linear_combination -h
 
-/-- **Example 5.10, sentence 4.** Every series is congruent modulo `X ^ 2 - p` to some `a + b X`
+/-- **Example 4.10, sentence 4.** Every series is congruent modulo `X ^ 2 - p` to some `a + b X`
 with `a, b ∈ ℤ_[p]`, which `φ` sends to `a + b √p`; and `a + b √p ≠ 0` unless `a = b = 0`. -/
 theorem exists_sub_mem_span (φ : ℤ_[p]⟦X⟧ →+* PadicIntSqrt p) (hC : φ.comp C = ι)
     (hX : φ X = sqrtP p) :
@@ -342,7 +342,7 @@ theorem exists_sub_mem_span (φ : ℤ_[p]⟦X⟧ →+* PadicIntSqrt p) (hC : φ.
   rintro ⟨rfl, rfl⟩
   simp
 
-/-- **Example 5.10, sentence 5.** Hence `R ≅ ℤ_[p]⟦X⟧ ⧸ (X ^ 2 - p)`, by an isomorphism that sends
+/-- **Example 4.10, sentence 5.** Hence `R ≅ ℤ_[p]⟦X⟧ ⧸ (X ^ 2 - p)`, by an isomorphism that sends
 the class of `X` to `√p` and the class of each `a ∈ ℤ_[p]` to `a`. -/
 theorem exists_ringEquiv :
     ∃ e : ℤ_[p]⟦X⟧ ⧸ Ideal.span {X ^ 2 - C (p : ℤ_[p])} ≃+* PadicIntSqrt p,

@@ -8,9 +8,9 @@ module
 public import CohenExamples.TeichmullerFive
 
 /-!
-# The `p`-adic integers as Witt vectors (Example 5.8)
+# The `p`-adic integers as Witt vectors (Example 4.8)
 
-This file proves Example 5.8 of *The Cohen Structure Theorem*, which recognizes `ℤ_[p]` as the
+This file proves Example 4.8 of *The Cohen Structure Theorem*, which recognizes `ℤ_[p]` as the
 ring of Witt vectors `W(𝔽_p)` and compares Teichmüller expansions with digit expansions. The
 Teichmüller representatives `[a]` are `teichmullerRep p a` from `CohenExamples.TeichmullerFive`.
 
@@ -35,7 +35,7 @@ section General
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- **Example 5.8, sentence 1.** The ring `ℤ_[p]` is complete for `(p)`, `p` is not a zero divisor
+/-- **Example 4.8, sentence 1.** The ring `ℤ_[p]` is complete for `(p)`, `p` is not a zero divisor
 in it, and `ℤ_[p] ⧸ p ℤ_[p] = 𝔽_p`. -/
 theorem complete_mem_nonZeroDivisors_quotient :
     IsAdicComplete (Ideal.span {(p : ℤ_[p])}) ℤ_[p] ∧ (p : ℤ_[p]) ∈ nonZeroDivisors ℤ_[p] ∧
@@ -57,7 +57,7 @@ theorem teichmullerRep_natCast_ne (d : ℕ) (hd : 2 ≤ d) : teichmullerRep p d 
   rw [pow_one] at h3
   omega
 
-/-- **Example 5.8, sentence 3.** For `p > 2`, the Teichmüller expansion of a `p`-adic integer is
+/-- **Example 4.8, sentence 3.** For `p > 2`, the Teichmüller expansion of a `p`-adic integer is
 usually not its expansion in the digits `0, …, p - 1`: there are digits `d` with `2 ≤ d < p`, and
 each of them has `[d] ≠ d`, so the Teichmüller expansion of `d` is not `d + 0 * p + 0 * p ^ 2 + ⋯`.
 For instance `[2] ≠ 2`. -/
@@ -98,7 +98,7 @@ theorem toZModPow_teichmullerRep (b : ZMod 5) :
   · rw [h4, map_neg, map_one]
     rfl
 
-/-- **Example 5.8, sentence 4.** In `ℤ_[5]`, `2 - [2] ≡ -55 (mod 125)` by Example 5.3, and the
+/-- **Example 4.8, sentence 4.** In `ℤ_[5]`, `2 - [2] ≡ -55 (mod 125)` by Example 4.3, and the
 Teichmüller expansion of `2` begins `2 = [2] + [4] * 5 + [3] * 5 ^ 2 + ⋯`: this holds modulo
 `5 ^ 3`, and `2, 4, 3` are the only residues `b₀, b₁, b₂` with
 `2 ≡ [b₀] + [b₁] * 5 + [b₂] * 5 ^ 2` modulo `5 ^ 3`. -/
