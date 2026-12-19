@@ -13,6 +13,8 @@ public import CohenExamples.Cusp
 public import CohenExamples.ComplexPowerSeries
 public import CohenExamples.TeichmullerFive
 public import CohenExamples.PadicWitt
+public import CohenExamples.WittUniversal
+public import CohenExamples.PerfectResidueField
 public import CohenExamples.RamifiedExtension
 public import CohenExamples.CompletedLocalization
 public import CohenExamples.TwoCoefficientRings

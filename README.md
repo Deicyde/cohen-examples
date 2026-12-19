@@ -3,9 +3,10 @@
 Lean 4 proofs of the worked examples in the expository paper
 *The Cohen Structure Theorem*
 ([annotated PDF](https://deicyde.github.io/cohen-structure-theorem/),
-[source](https://github.com/Deicyde/cohen-structure-theorem)).
-In the annotated PDF, each sentence of an example links to the declaration
-here that proves it.
+[source](https://github.com/Deicyde/cohen-structure-theorem)),
+and of its Theorems 4.7 and 4.9, which no library that the paper links to
+states. In the annotated PDF, each sentence of an example or of these two
+theorems links to the declaration here that proves it.
 
 The proofs use [Mathlib](https://github.com/leanprover-community/mathlib4) and
 [TauCeti](https://github.com/TauCetiProject/TauCeti), at the commits that the
@@ -30,6 +31,11 @@ and the Mathlib commit that it pins.
 | 4.10 | A ramified extension of the p-adic integers | [`RamifiedExtension.lean`](CohenExamples/RamifiedExtension.lean) |
 | 5.2 | Two coefficient rings | [`CompletedLocalization.lean`](CohenExamples/CompletedLocalization.lean), [`TwoCoefficientRings.lean`](CohenExamples/TwoCoefficientRings.lean) |
 
+| Theorem | Title | File |
+| --- | --- | --- |
+| 4.7 | The universal property of Witt vectors | [`WittUniversal.lean`](CohenExamples/WittUniversal.lean) |
+| 4.9 | The structure theorem for a perfect residue field | [`PerfectResidueField.lean`](CohenExamples/PerfectResidueField.lean) |
+
 [`Basic.lean`](CohenExamples/Basic.lean) states the definition of a
 coefficient field, from the introduction, which several examples use.
 
@@ -47,6 +53,12 @@ Theorem 2.1.
   proof of Theorem 2.1.
 * Example 4.8 makes "usually" precise for the digits $2,\dots,p-1$
   themselves, and checks the expansion of $2$ modulo $5^3$.
+* Theorem 4.7 proves uniqueness by comparing two lifts $g$ and $g'$: by
+  Lemma 4.1 they agree on each Teichmüller representative modulo
+  $I^{n+1}$, instead of both taking the value $c^\sharp$ of
+  Proposition 4.2. In $B/(I^{n+1}+pB)$ it defines the homomorphism
+  $a\mapsto c^\sharp$ by its formula $y^{p^n}$, for any $y$ that reduces to
+  $f(a^{1/p^n})$, which needs no limit there.
 * Example 4.10 obtains the surjection from Theorem 2.1 directly, instead of
   through Theorem 4.9 and $W(\mathbb F_p)\cong\mathbb Z_p$.
 
